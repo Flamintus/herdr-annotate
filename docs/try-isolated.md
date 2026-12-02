@@ -68,7 +68,7 @@ the Herdr binary your everyday instance runs too.
    kept in the session's review journal as they are made; `E` sends them all, ending the round,
    and pastes into the agent's pane the text the journal composed, each comment under its id
    with how to answer through `plannotator reply`; the pane stays open; the agent's answers come
-   into the boxes under each passage, marked new; `C`, `V`, `s` and `f` reply, resolve or open
+   into the boxes under each passage, marked new; `C`, `ctrl+r`, `s` and `f` reply, resolve or open
    again, send a draft now and fold or unfold a box; `L` turns Live on or off on a box (a reply
    saved under a Live thread goes at once), and `ctrl+l` the review's Live mode (every thread
    Live, each new comment sent as it is saved, the drafts waiting first once `y` answers the
