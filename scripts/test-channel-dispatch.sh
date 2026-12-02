@@ -87,6 +87,13 @@ expect "$custom" PLANNOTATOR_TUI_MESSAGE_PID=self CLAUDE_CHANNEL=dev
 expect "$custom" PLANNOTATOR_DATA_DIR=/elsewhere PLANNOTATOR_TUI_DELIVER_TO=w1:p3
 expect "$official" PLANNOTATOR_TUI_REVIEW_LOOP=1 PLANNOTATOR_TUI_DELIVER_TO=w1:p2
 
+# The code review's actions (`herdr review`, `herdr review --pick`) and their pane pick as the
+# others do, and get their arguments whole.
+got="$(run "$(context w1:p1)" bash "$dispatch" herdr review --pick)"
+[ "$got" = "$dev args=herdr review --pick" ] || { echo "review-pick: $got" >&2; exit 1; }
+got="$(run PLANNOTATOR_TUI_REVIEW=unstaged PLANNOTATOR_TUI_DELIVER_TO=w1:p1 bash "$dispatch" herdr pane)"
+[ "$got" = "$dev args=herdr pane" ] || { echo "review pane: $got" >&2; exit 1; }
+
 # --version answers with the custom build, whatever the pane runs.
 got="$(run PLANNOTATOR_TUI_DELIVER_TO=w1:p1 bash "$dispatch" --version)"
 [ "$got" = "$custom args=--version" ] || { echo "--version: $got" >&2; exit 1; }
